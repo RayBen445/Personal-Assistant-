@@ -2,7 +2,7 @@
 
 ## Overview
 
-CS Assistant is a comprehensive WhatsApp AI bot developed by Cool Shot Systems for Heritage Oladoye. It integrates with custom AI APIs to provide intelligent conversational responses through WhatsApp Web. The application serves as a multi-functional assistant capable of handling natural conversations, image generation and analysis, translations, note management, reminders, creative content generation, code analysis, and professional growth assistance. It uses a file-based JSON storage system with automated reminder notifications.
+CS Assistant is a comprehensive multi-platform AI bot developed by Cool Shot Systems for Heritage Oladoye. It integrates with custom AI APIs to provide intelligent conversational responses through both WhatsApp Web and Telegram. The application serves as a multi-functional assistant capable of handling natural conversations, image generation and analysis, translations, note management, reminders, creative content generation, code analysis, and professional growth assistance. It uses a file-based JSON storage system with automated reminder notifications.
 
 ## User Preferences
 
@@ -11,7 +11,8 @@ CS Assistant is a comprehensive WhatsApp AI bot developed by Cool Shot Systems f
 - Only works in direct messages, not group chats
 - Remember user names for personalized interactions
 - No limitations or restrictions on features
-- Connect to phone number: 09135600014 (234-913-560-0014)
+- Connect to WhatsApp phone number: 09135600014 (234-913-560-0014)
+- Connect to Telegram user ID: 7858100417
 
 ## System Architecture
 
@@ -62,6 +63,11 @@ CS Assistant is a comprehensive WhatsApp AI bot developed by Cool Shot Systems f
 - **WhatsApp Web.js**: Browser automation for WhatsApp Web interface
 - **Puppeteer**: Headless Chrome instance for WhatsApp Web interaction
 - **QR Code Terminal**: Terminal QR code generation for authentication
+
+### Telegram Integration
+- **node-telegram-bot-api**: Official Telegram Bot API client for Node.js
+- **Polling-based**: Real-time message polling for instant responses
+- **User ID Filtering**: Restricted access to specific Telegram user ID (7858100417)
 
 ### System Dependencies
 - **Node.js Runtime**: JavaScript runtime environment

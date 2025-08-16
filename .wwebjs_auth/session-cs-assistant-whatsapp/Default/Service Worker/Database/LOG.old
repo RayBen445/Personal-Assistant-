@@ -1,3 +1,3 @@
-2025/08/16-22:24:10.466 ddb Reusing MANIFEST /home/runner/workspace/.wwebjs_auth/session-cs-assistant-whatsapp/Default/Service Worker/Database/MANIFEST-000001
-2025/08/16-22:24:10.467 ddb Recovering log #3
-2025/08/16-22:24:10.467 ddb Reusing old log /home/runner/workspace/.wwebjs_auth/session-cs-assistant-whatsapp/Default/Service Worker/Database/000003.log 
+2025/08/16-22:29:49.676 1480 Reusing MANIFEST /home/runner/workspace/.wwebjs_auth/session-cs-assistant-whatsapp/Default/Service Worker/Database/MANIFEST-000001
+2025/08/16-22:29:49.676 1480 Recovering log #3
+2025/08/16-22:29:49.677 1480 Reusing old log /home/runner/workspace/.wwebjs_auth/session-cs-assistant-whatsapp/Default/Service Worker/Database/000003.log 

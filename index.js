@@ -8,6 +8,8 @@ require('dotenv').config();
 const WhatsAppService = require('./services/whatsapp');
 const DatabaseService = require('./services/database');
 const MessageHandler = require('./handlers/messageHandler');
+const TelegramService = require('./services/telegram');
+const TelegramMessageHandler = require('./handlers/telegramHandler');
 const Logger = require('./utils/logger');
 
 const app = express();
@@ -22,6 +24,8 @@ app.use(express.json());
 const logger = new Logger();
 const database = new DatabaseService();
 const messageHandler = new MessageHandler();
+const telegramService = new TelegramService();
+const telegramMessageHandler = new TelegramMessageHandler();
 
 // WhatsApp client configuration
 const client = new Client({
@@ -151,6 +155,13 @@ app.get('/stats', (req, res) => {
 process.on('SIGINT', async () => {
     console.log('\n🔄 Shutting down gracefully...');
     try {
+        // Stop Telegram bot
+        if (telegramService && telegramService.isInitialized) {
+            telegramService.stop();
+            console.log('✅ Telegram bot stopped');
+        }
+        
+        // Destroy WhatsApp client
         await client.destroy();
         console.log('✅ WhatsApp client destroyed');
         process.exit(0);
@@ -180,6 +191,20 @@ async function start() {
         app.listen(PORT, '0.0.0.0', () => {
             console.log(`🚀 Server running on http://0.0.0.0:${PORT}`);
         });
+
+        // Initialize Telegram bot if token is provided
+        const telegramToken = process.env.TELEGRAM_BOT_TOKEN;
+        if (telegramToken) {
+            console.log('🔄 Initializing Telegram bot...');
+            const telegramInitialized = await telegramService.initialize(telegramToken);
+            if (telegramInitialized) {
+                console.log('✅ Telegram bot initialized');
+            } else {
+                console.log('⚠️ Telegram bot initialization failed');
+            }
+        } else {
+            console.log('ℹ️ Telegram bot token not provided - Telegram integration disabled');
+        }
 
         // Initialize WhatsApp client
         console.log('🔄 Initializing WhatsApp client...');
